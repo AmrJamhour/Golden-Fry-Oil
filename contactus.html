@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact Us</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="contactus.css">
+</head>
+<body>
+<section class="contact">
+        <div class="content">
+            <h2>Contact Us</h2>
+            <p>Have questions, feedback, or just want to say hello? We're here for you! At Golden Fry Oil, your satisfaction means everything to us. Whether you’re curious about our products, need help with an order, or want to explore business opportunities, feel free to reach out. Drop us a message and we'll get back to you as soon as possible!</p>
+        </div>
+        <div class="container">
+            <div class="contactInfo">
+                <div class="box">
+                    <div class="icon">
+                        <b></b>
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="text">
+                        <h3>Address</h3>
+                            <p>
+                            123 Flavor Street,<br>
+                            Crispyville, FL 33445,<br>
+                            United States</p>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <b></b>
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="text">
+                        <h3>Phone</h3>
+                        <p>+1 (800) 987-6543</p>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <b></b>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="text">
+                        <h3>Email</h3>
+                        <p>info@goldenfryoil.com</p>
+                    </div>
+                </div> 
+                <h2 class="txt">Connect With Us</h2>
+                <ul class="sci">
+                    <li><a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a></li>
+                    <li><a href="https://twitter.com"><i class="fa-brands fa-x-twitter"></i></a></li>
+                    <li><a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            <div class="contactForm">
+                <form action="contact.php" method="post">
+                    <h2>Send Message</h2>
+                    <div class="inputBox">
+                        <input type="text" name="fullname" required="required">
+                        <span>Full Name</span>
+                    </div>
+                    <div class="inputBox">
+                        <input type="text" name="email" required="required">
+                        <span>Email</span>
+                    </div>
+                    <div class="inputBox">
+                        <textarea name="message" required="required"></textarea>
+                        <span>Type Your Message...</span>
+                    </div>
+                    <div class="inputBox">
+                        <input type="submit" value="Send" class="animatedBtn">
+                    </div>
+                </form>
+            </div>
+</section>
+</body>
+</html>

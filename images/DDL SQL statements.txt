@@ -1,0 +1,93 @@
+CREATE TABLE "User" (
+    user_id SERIAL PRIMARY KEY,
+    f_name VARCHAR(50) NOT NULL,
+    l_name VARCHAR(50) NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(100) NOT NULL
+);
+===============================================================
+CREATE TABLE SalesRepresentative (
+    sales_rep_id SERIAL PRIMARY KEY,
+    hire_date DATE NOT NULL,
+    rank VARCHAR(20),
+    user_id INT NOT NULL
+);
+===============================================================
+ALTER TABLE SalesRepresentative
+ADD CONSTRAINT fk_salesrep_user
+FOREIGN KEY (user_id) REFERENCES "User"(user_id)
+ON DELETE CASCADE;
+===============================================================
+CREATE TABLE Customer (
+    customer_id SERIAL PRIMARY KEY,
+    country VARCHAR(50) NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    street VARCHAR(100),
+    phone VARCHAR(20),
+    user_id INT NOT NULL
+);
+===============================================================
+ALTER TABLE Customer
+ADD CONSTRAINT fk_customer_user
+FOREIGN KEY (user_id) REFERENCES "User"(user_id)
+ON DELETE CASCADE;
+===============================================================
+CREATE TABLE Product (
+    product_id SERIAL PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50),
+    unit_price NUMERIC(10, 2) NOT NULL,
+    stock_quantity INT NOT NULL
+);
+===============================================================
+CREATE TABLE "Order" (
+    order_id SERIAL PRIMARY KEY,
+    customer_id INT NOT NULL,
+    sales_rep_id INT NOT NULL,
+    product_id INT NOT NULL,
+    commission_rate NUMERIC(10, 2) NOT NULL,
+    commission_amount NUMERIC(10, 2) NOT NULL,
+    total_amount NUMERIC(10, 2) NOT NULL,
+    order_date DATE NOT NULL,
+    order_status VARCHAR(20) NOT NULL
+);
+
+===============================================================
+CREATE TABLE Invoice (
+    invoice_id SERIAL PRIMARY KEY,
+    order_id INT NOT NULL,
+    invoice_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    amount_due NUMERIC(10, 2) NOT NULL
+);
+===============================================================
+ALTER TABLE Invoice
+ADD CONSTRAINT fk_invoice_order
+FOREIGN KEY (order_id) REFERENCES "Order"(order_id)
+ON DELETE CASCADE;
+===============================================================
+CREATE TABLE Payment (
+    payment_id SERIAL PRIMARY KEY,
+    payment_date DATE NOT NULL,
+    payment_status VARCHAR(20) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    amount_paid NUMERIC(10, 2) NOT NULL,
+    invoice_id INT NOT NULL
+);
+===============================================================
+ALTER TABLE Payment
+ADD CONSTRAINT fk_payment_invoice
+FOREIGN KEY (invoice_id) REFERENCES Invoice(invoice_id)
+ON DELETE CASCADE;
+===============================================================
+
+
+
+
+
+
+
+
+
+

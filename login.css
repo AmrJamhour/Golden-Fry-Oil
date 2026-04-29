@@ -1,0 +1,267 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: url('https://cdn.pixabay.com/photo/2016/10/23/17/30/laurier-1763690_960_720.jpg') no-repeat center center/cover;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 350px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.form-container {
+  position: relative;
+  width: 200%;
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  transform: translateX(0);
+}
+
+.form {
+  width: 50%;
+  padding: 1.5rem;
+}
+
+h2 {
+  color: #cc9900;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #cc9900;
+  box-shadow: 0 0 5px rgba(204, 153, 0, 0.5);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 30%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #666;
+  transform: translateY(-50%);
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #cc9900;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #b38600;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+  .error-message {
+      color: #ff3333;
+      background-color: #ffeeee;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 15px 0;
+      text-align: center;
+      border: 1px solid #ffcccc;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .success-message {
+      color: #28a745;
+      background-color: #e8f5e9;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 15px 0;
+      text-align: center;
+      border: 1px solid #c8e6c9;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+.toggle {
+  text-align: center;
+  margin-top: 1rem;
+  color: #555;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.toggle:hover {
+  color: #cc9900;
+  text-decoration: underline;
+}
+
+.social-login {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.social-login p {
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  text-decoration: none;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.1);
+  border-color: #cc9900;
+}
+
+.social-icons img {
+  width: 20px;
+  height: 20px;
+}
+
+.logo {
+  display: block;
+  width: 80px;
+  margin: 0 auto 1rem;
+}
+
+/* Loading indicator styles */
+.loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #cc9900;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Message styles */
+.error-message {
+  color: #ff3333;
+  font-size: 0.8rem;
+  margin: -0.5rem 0 0.5rem 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.3rem;
+  border-radius: 4px;
+}
+
+.success-message {
+  color: #009933;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    margin: 0 auto;
+  }
+  
+  .form {
+    padding: 1rem;
+  }
+  
+  input, select, button {
+    padding: 0.7rem;
+  }
+  
+  .logo {
+    width: 70px;
+  }
+}
+
+@media (max-width: 360px) {
+  .social-icons {
+    gap: 10px;
+  }
+  
+  .social-icons a {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .social-icons img {
+    width: 18px;
+    height: 18px;
+  }
+}

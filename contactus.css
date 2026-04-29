@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin: 0;
+    font-family:'Poppins',sans-serif;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.animatedBtn {
+    background: linear-gradient(135deg, #ff9900, #ffcc00);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.6), 0 0 20px rgba(255, 204, 0, 0.4);
+  }
+  
+  .animatedBtn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: all 0.5s ease;
+    border-radius: 50%;
+    z-index: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  
+  .animatedBtn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  
+  .animatedBtn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.7), 0 0 40px rgba(255, 204, 0, 0.5);
+  }
+  
+  .animatedBtn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+  }
+
+
+.contact {
+    position: relative;
+    min-height: 100vh;
+    padding:50px 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #222;
+}
+
+.contact .content {
+    max-width: 800px;
+    text-align: center;
+}
+
+.contact .content h2 {
+
+    font-size: 3em;
+    color: #fff;
+    font-weight: 500;
+}
+
+.contact .content p {
+    color: #fff;
+    font-size: 1.1em;
+    font-weight:300;
+
+}
+
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:50px;
+    margin-top: 30px;
+}
+
+.container .contactInfo {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.container .contactInfo .box {
+    position: relative;
+    padding: 20px 0;
+    display: flex;
+    cursor: pointer;
+}
+
+.container .contactInfo .box .icon {
+    position: relative;
+    min-width: 60px;
+    height: 60px;
+    background:repeating-conic-gradient(from 27.5deg,#ffb300 0%,#ffb300 10%, transparent 10%, transparent 50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container .contactInfo .box .icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:repeating-conic-gradient(from 117.5deg,#ffb300 0%,#ffb300 10%, transparent 10%, transparent 50%);
+}
+
+
+.container .contactInfo .box .icon::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #222;
+
+}
+
+
+
+.container .contactInfo .box .icon b {
+    position: absolute;
+    inset: 8px;
+    background: #ffb300;
+    z-index: 2;   
+}
+
+.container .contactInfo .box .icon i {
+    position: relative;
+    z-index: 1000;
+    color:#333;   
+}
+
+.container .contactInfo .box .text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    font-size: 1.1em;
+    color: #fff;
+    font-family: 300;
+    font-weight: 300;
+}
+
+
+.container .contactInfo .box .text h3 {
+    font-weight: 500;
+    color: #ffb300;
+
+}
+
+
+.container .contactInfo .txt {
+    color:#fff;
+    margin-top: 50px;
+    font-weight: 500;
+    border-left: 50px solid #ffb300;
+    padding-left: 10px;
+    line-height: 1em;
+
+}
+
+.container .contactInfo .sci {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    margin: 20px 0;
+
+}
+
+.container .contactInfo .sci li {
+    list-style: none;
+}
+
+.container .contactInfo .sci li a {
+    color: #fff;
+    font-size: 1.5em;
+    transition: 0.25;
+}
+
+
+.container .contactInfo .sci li a:hover {
+    color: #ffb300;
+    filter: drop-shadow(0 0 5px #ffb300);
+
+}
+
+
+.container .contactForm {
+    position: relative;
+    width: 40%;
+    background:repeating-conic-gradient(from var(--a),#ffb300 0%,#ffb300 10%, transparent 10%, transparent 50%);
+    animation: animate 6s linear infinite;
+    padding: 60px;
+}
+
+.container .contactForm::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:repeating-conic-gradient(from var(--a),#ffb300 0%,#ffb300 10%, transparent 10%, transparent 50%);
+    animation: animate 6s linear infinite;
+    animation-delay: -1.5s;
+}
+
+.container .contactForm::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 20px solid #222;
+    background: #333;
+
+
+}
+
+
+@property --a {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes animate {
+    0% {
+        --a: 0deg;
+    }
+    100% {
+        --a: 360deg;
+    }
+}
+
+
+.container .contactForm form {
+    position: relative;
+    z-index: 10;
+}
+
+
+.container .contactForm form h2 {
+    font-size: 2em;
+    color: #fff;
+    font-weight: 500;
+
+}
+
+.container .contactForm form .inputBox {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+.container .contactForm form .inputBox input,
+.container .contactForm form .inputBox textarea {
+    width: 100% !important;
+    padding: 5px 0;
+    font-size: 1.1em;
+    margin: 10px 0;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid #ffb300;
+    color: #fff;
+    outline: none;
+    resize: none;
+}
+.container .contactForm form .inputBox span {
+    position:absolute ;
+    left: 0;
+    pointer-events: none;
+    padding: 5px 0;
+    margin: 10px 0;
+    font-size: 1.1em;
+    color: #fff;
+    transition: 0.5s;
+}
+
+
+.container .contactForm form .inputBox input:focus ~ span,
+.container .contactForm form .inputBox textarea:focus ~ span,
+.container .contactForm form .inputBox input:valid ~ span,
+.container .contactForm form .inputBox textarea:valid ~ span {
+    color: #ffb300;
+    font-size: 0.9em;
+    transform: translateY(-24px);
+}
+
+
+.container .contactForm form .inputBox input[type="submit"] {
+    width: 100%;
+    background: #ffb300;
+    color: #222;
+    border: none;
+    cursor:pointer;
+    padding: 10px;
+    font-size: 1.1em;
+    font-weight: 500;
+
+}
+
+@media(max-width: 991px){
+    .contact {
+      padding: 50px;
+
+    }
+    
+    .container {
+        flex-direction: column;
+    }
+    .container .contactInfo,
+    .container .contactForm {
+        width: 100%;
+    }
+
+
+    .container .contactForm {
+        padding: 40px;
+    }
+    .container .contactForm form {
+        padding: 10px;
+    }
+}
